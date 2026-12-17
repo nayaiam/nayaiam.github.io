@@ -4,10 +4,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Nayaiam Booking System</title>
 </head>
 
 <body>
+    <label for="bookerName">Booker Name: </label>
+    <input type="text" id="bookerName" value="" /><br />
+    <label for="phone">Phone: </label>
+    <input type="text" id="phone" value="" /><br />
+    <label for="task">Task: </label>
+    <input type="text" id="task" value="" /><br />
+    <label for="appendDate">Append Date: </label>
+    <input type="date" id="appendDate" value="" /><br />
+    <label for="appendTime">Append Time: </label>
+    <input type="time" id="appendTime" value="" /><br />
+    <label for="appendEnd">Append End: </label>
+    <input type="time" id="appendEnd" value="" /><br />
+
+    <script>
+        // [no, userID, userPhoto, userDisplay, bookerName, phone, task, bookingDate, bookingTime, appendDate, appendTime, appendEnd, status, note]
+        var apiURL = "https://script.google.com/macros/s/AKfycbwlCrfNSpUBMNhEqGCi5_3fDd7oKdXZ8W3OnkKx1NbhrATYY60hSXL10wZt96GOm7jr/exec";
+        var rawLog = null;
+
+        var userID = "A001";
+        var userPhoto = "https://static.vecteezy.com/system/resources/thumbnails/001/840/618/small/picture-profile-icon-male-icon-human-or-people-sign-and-symbol-free-vector.jpg";
+        var userDisplay = "Anonymous";
+
+        async function request(url, raw, callback, err) {
+            const requestOptions = {
+                method: 'POST',
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(raw)
+            }
+
+            try {
+                const response = await fetch(url, requestOptions);
+                const result = await response.json();
+                callback(result);
+            } catch (e) {
+                err(e);
+            }
+        }
+
+        function append() {
+            let url = apiURL + "?fn=append";
+            let raw = {
+                "userID": userID,
+                "userPhoto": userPhoto,
+                "userDisplay": userDisplay,
+                "bookerName": document.getElementById("bookerName").value,
+                "phone": document.getElementById("phone").value,
+                "task": document.getElementById("task").value,
+                "appendDate": document.getElementById("appendDate").value,
+                "appendTime": document.getElementById("appendTime").value,
+                "appendEnd": document.getElementById("appendEnd").value
+            };
+
+            request(url, raw, result => {
+                alert(result.msg);
+            }, err => {
+                alert("เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง");
+                console.log(err);
+            });
+        }
+    </script>
 
 </body>
 
