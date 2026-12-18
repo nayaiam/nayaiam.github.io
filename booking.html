@@ -3,24 +3,103 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nayaiam Booking System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/png" href="./asset/logo.png" />
+    <title>สรรพสามิตพื้นที่จันทบุรี สาขานายายอาม</title>
+
+    <!-- Bootstrap CSS and JS with integrity attributes for security -->
+    <link href="./vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="./vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- SweetAlert2 CSS and JS from CDN for alert messages -->
+    <link href="./vendor/sweetalert2/sweetalert2.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.datatables.net/fixedcolumns/5.0.0/css/fixedColumns.dataTables.css" />
+    <script src="./vendor/sweetalert2/sweetalert2.all.min.js"></script>
+
+    <style>
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+            background-image: linear-gradient(180deg, blue, whitesmoke);
+            background-repeat: no-repeat;
+        }
+    </style>
 </head>
 
 <body>
-    <label for="bookerName">Booker Name: </label>
-    <input type="text" id="bookerName" value="" /><br />
-    <label for="phone">Phone: </label>
-    <input type="text" id="phone" value="" /><br />
-    <label for="task">Task: </label>
-    <input type="text" id="task" value="" /><br />
-    <label for="appendDate">Append Date: </label>
-    <input type="date" id="appendDate" value="" /><br />
-    <label for="appendTime">Append Time: </label>
-    <input type="time" id="appendTime" value="" /><br />
-    <label for="appendEnd">Append End: </label>
-    <input type="time" id="appendEnd" value="" /><br />
-    <button onclick="append()">Append</button>
+    <nav class="navbar bg-body-tertiary mb-3" style="opacity: 0.7;">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="booking.html">
+                <img src="./asset/logo.png" alt="Logo" width="30" height="24" class="d-inline-block align-text-top">
+                ระบบจองคิวออนไลน์
+            </a>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="card mb-2">
+            <div class="card-body">
+                <div class="mb-3">
+                    <label for="bookerName" class="form-label">ชื่อ-นามสกุล</label>
+                    <input type="text" class="form-control" id="bookerName" placeholder="กรุณากรอกชื่อ-นามสกุล">
+                </div>
+                <div class="mb-3">
+                    <label for="task" class="form-label">ประเภทงานที่ต้องการรับบริการ</label>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="task" id="task1"
+                            value="ใบอนุญาตขายสุรา ยาสูบ ไพ่" checked>
+                        <label class="form-check-label" for="task1">ใบอนุญาตขายสุรา ยาสูบ ไพ่</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="task" id="task2" value="รับชำระภาษี">
+                        <label class="form-check-label" for="task2">รับชำระภาษี</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="task" id="task3" value="อื่นๆ">
+                        <label class="form-check-label" for="task3">อื่นๆ</label>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="appendDate" class="form-label">วันที่</label>
+                    <input type="date" class="form-control" id="appendDate" placeholder="กรุณากรอกวันที่">
+                </div>
+                <div class="mb-3">
+                    <label for="appendRange" class="form-label">เวลา</label>
+                    <select class="form-select" id="appendRange">
+                        <option value="" selected disabled> ---เลือกเวลา--- </option>
+                        <option value="09:00-09:30">09.00-09.30</option>
+                        <option value="09:30-10:00">09.30-10.00</option>
+                        <option value="10:00-10:30">10.00-10.30</option>
+                        <option value="10:30-11:00">10.30-11.00</option>
+                        <option value="11:00-11:30">11.00-11.30</option>
+                        <option value="11:30-12:00">11.30-12.00</option>
+                        <option value="13:00-13:30">13.00-13.30</option>
+                        <option value="13:30-14:00">13.30-14.00</option>
+                        <option value="14:00-14:30">14.00-14.30</option>
+                        <option value="14:30-15:00">14.30-15.00</option>
+                        <option value="15:00-15:30">15.00-15.30</option>
+                        <option value="15:30-16:00">15.30-16.00</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="phone" class="form-label">เบอร์โทรศัพท์</label>
+                    <input type="text" class="form-control" id="phone" placeholder="กรุณากรอกเบอร์โทรศัพท์">
+                </div>
+                <div>
+                    <button type="button" class="btn btn-primary form-control" id="appendButton" onclick="append()"
+                        style="display: none;">บันทึก</button>
+                    <button type="button" class="btn btn-primary form-control disabled" disabled id="loadingButton"
+                        style="display: block;">
+                        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                        <span role="status">Loading...</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js" charset="utf-8"></script>
     <script>
         // [no, userID, userPhoto, userDisplay, bookerName, phone, task, bookingDate, bookingTime, appendDate, appendTime, appendEnd, status, note]
         var apiURL = "https://script.google.com/macros/s/AKfycbwlCrfNSpUBMNhEqGCi5_3fDd7oKdXZ8W3OnkKx1NbhrATYY60hSXL10wZt96GOm7jr/exec";
@@ -29,6 +108,9 @@
         var userID = "A001";
         var userPhoto = "https://static.vecteezy.com/system/resources/thumbnails/001/840/618/small/picture-profile-icon-male-icon-human-or-people-sign-and-symbol-free-vector.jpg";
         var userDisplay = "Anonymous";
+
+        var appendButton = document.getElementById("appendButton");
+        var loadingButton = document.getElementById("loadingButton");
 
         async function request(url, raw, callback, err) {
             const requestOptions = {
@@ -46,27 +128,153 @@
             }
         }
 
-        function append() {
-            let url = apiURL + "?fn=append";
-            let raw = {
-                "userID": userID,
-                "userPhoto": userPhoto,
-                "userDisplay": userDisplay,
-                "bookerName": document.getElementById("bookerName").value,
-                "phone": document.getElementById("phone").value,
-                "task": document.getElementById("task").value,
-                "appendDate": document.getElementById("appendDate").value,
-                "appendTime": document.getElementById("appendTime").value,
-                "appendEnd": document.getElementById("appendEnd").value
-            };
-
-            request(url, raw, result => {
-                alert(result.msg);
-            }, err => {
-                alert("เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง");
-                console.log(err);
-            });
+        function clearfrm() {
+            let tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            let day = tomorrow.getDate();
+            let month = tomorrow.getMonth() + 1;
+            let year = tomorrow.getFullYear();
+            let appendDate = `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
+            document.getElementById("appendDate").setAttribute('min', appendDate);
+            document.getElementById("bookerName").value = "";
+            document.getElementById("phone").value = "";
+            document.getElementById("task1").checked = true;
+            document.getElementById("appendDate").value = appendDate;
+            document.getElementById("appendRange").value = "";
+            appendButton.style.display = "block";
+            loadingButton.style.display = "none";
         }
+
+        function append() {
+            let bookerName = document.getElementById("bookerName").value;
+            let phone = document.getElementById("phone").value;
+            let task = document.querySelector('input[name="task"]:checked').value;
+            let appendDate = document.getElementById("appendDate").value;
+            let appendRange = document.getElementById("appendRange").value;
+            let arrDate = appendDate.split("-");
+            let arrTime = appendRange.split("-");
+
+            if (bookerName === "" || phone === "" || appendDate === "" || appendRange === "") {
+                Swal.fire({
+                    title: "ผิดพลาด!",
+                    text: "กรุณากรอกข้อมูลให้ครบถ้วน",
+                    icon: "error"
+                });
+                return;
+            } else if (!/^\d{10}$/.test(phone)) {
+                Swal.fire({
+                    title: "ผิดพลาด!",
+                    text: "กรุณากรอกเบอร์โทรศัพท์ให้ถูกต้อง (10 หลัก)",
+                    icon: "error"
+                });
+                return;
+            } else {
+                appendButton.style.display = "none";
+                loadingButton.style.display = "block";
+                let url = apiURL + "?fn=append";
+                let raw = {
+                    "userID": userID,
+                    "userPhoto": userPhoto,
+                    "userDisplay": userDisplay,
+                    "bookerName": bookerName,
+                    "phone": phone,
+                    "task": task,
+                    "appendDate": arrDate[2] + "/" + arrDate[1] + "/" + arrDate[0],
+                    "appendTime": arrTime[0] + ":00",
+                    "appendEnd": arrTime[1] + ":00"
+                };
+                console.log(raw);
+                request(url, raw, result => {
+                    if (result.res) {
+                        let msg = `ดำเนินการเสร็จสิ้น\nเลขที่จอง: ${result.no}\nชื่อ-นามสกุล: ${bookerName}\nเบอร์โทรศัพท์: ${phone}\nประเภทงาน: ${task}\nวันที่: ${arrDate[2]}/${arrDate[1]}/${arrDate[0]}\nเวลา: ${appendRange}`;
+                        sendMsg(msg);
+                        Swal.fire({
+                            title: "เสร็จสิ้น!",
+                            text: "การจองคิวสำเร็จแล้ว กรุณาตรวจสอบข้อความใน LINE ของคุณ",
+                            icon: "success"
+                        }).then(() => {
+                            clearfrm();
+                        });
+                    } else {
+                        Swal.fire({
+                            title: "ผิดพลาด!",
+                            text: "เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง",
+                            icon: "error"
+                        }).then(() => {
+                            clearfrm();
+                        });
+                    }
+
+                }, err => {
+                    Swal.fire({
+                        title: "ผิดพลาด!",
+                        text: "เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง",
+                        icon: "error"
+                    }).then(() => {
+                        appendButton.style.display = "block";
+                        loadingButton.style.display = "none";
+                    });
+                    console.log(err);
+                });
+            }
+        }
+
+        function sendMsg(msg) {
+            liff.sendMessages([
+                {
+                    type: "text",
+                    text: msg,
+                },
+            ])
+                .then(() => {
+                    console.log("message sent");
+                    liff.closeWindow();
+                })
+                .catch((err) => {
+                    console.log("error", err);
+                    liff.closeWindow();
+                });
+        }
+
+        function setLineUser() {
+            liff.getProfile()
+                .then((profile) => {
+                    userID = profile.userId;
+                    userPhoto = profile.pictureUrl;
+                    userDisplay = profile.displayName;
+                    clearfrm();
+                })
+                .catch((err) => {
+                    Swal.fire({
+                        title: "ผิดพลาด!",
+                        text: "การเชื่อมต่อล้มเหลว!",
+                        icon: "error"
+                    }).then(() => {
+                        // liff.closeWindow();
+                    });
+                    console.log("error", err);
+                });
+        }
+
+        // liff.init({ liffId: "<< LINE LIFF ID >>" }, () => {
+        //     if (!liff.isLoggedIn()) {
+        //         let destinationUrl = window.location.href;
+        //         liff.login({ redirectUri: destinationUrl });
+        //     } else {
+        //         setLineUser();
+        //     }
+        // }, (err) => {
+        //     Swal.fire({
+        //         title: "ผิดพลาด!",
+        //         text: "การเชื่อมต่อผิดพลาด!",
+        //         icon: "error"
+        //     }).then(() => {
+        //         // liff.closeWindow();
+        //     });
+        //     console.log(err.code, err.message);
+        // });
+
+        clearfrm();
     </script>
 
 </body>
