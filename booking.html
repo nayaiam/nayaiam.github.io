@@ -143,6 +143,7 @@
             document.getElementById("appendRange").value = "";
             appendButton.style.display = "block";
             loadingButton.style.display = "none";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function append() {
@@ -250,31 +251,31 @@
                         text: "การเชื่อมต่อล้มเหลว!",
                         icon: "error"
                     }).then(() => {
-                        // liff.closeWindow();
+                        liff.closeWindow();
                     });
                     console.log("error", err);
                 });
         }
 
-        // liff.init({ liffId: "<< LINE LIFF ID >>" }, () => {
-        //     if (!liff.isLoggedIn()) {
-        //         let destinationUrl = window.location.href;
-        //         liff.login({ redirectUri: destinationUrl });
-        //     } else {
-        //         setLineUser();
-        //     }
-        // }, (err) => {
-        //     Swal.fire({
-        //         title: "ผิดพลาด!",
-        //         text: "การเชื่อมต่อผิดพลาด!",
-        //         icon: "error"
-        //     }).then(() => {
-        //         // liff.closeWindow();
-        //     });
-        //     console.log(err.code, err.message);
-        // });
+        liff.init({ liffId: "2013323484-Y9Esl1JW" }, () => {
+            if (!liff.isLoggedIn()) {
+                let destinationUrl = window.location.href;
+                liff.login({ redirectUri: destinationUrl });
+            } else {
+                setLineUser();
+            }
+        }, (err) => {
+            Swal.fire({
+                title: "ผิดพลาด!",
+                text: "การเชื่อมต่อผิดพลาด!",
+                icon: "error"
+            }).then(() => {
+                liff.closeWindow();
+            });
+            console.log(err.code, err.message);
+        });
 
-        clearfrm();
+        // clearfrm();
     </script>
 
 </body>
